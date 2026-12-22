@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="research-light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Making AI Actually Work Inside Real Businesses — Plain-English Field Guide &amp; White Paper</title>
+  <link rel="stylesheet" href="./sd/fonts.css" />
+  <link rel="stylesheet" href="./sd/core.css" />
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--page); color: var(--ink); font-family: var(--font-body); font-size: 17px; line-height: 1.7; }
+    .topbar { position: sticky; top: 0; z-index: 30; height: 50px; background: var(--paper); border-bottom: 1.5px solid var(--line); display: flex; align-items: center; justify-content: space-between; padding: 0 24px; }
+    .brand { font: 600 17px/1 var(--font-display); color: var(--ink); text-decoration: none; }
+    .brand em { font-style: italic; font-weight: 400; color: var(--rust); }
+    .pill { background: var(--sand); border: 1px solid var(--control-border); color: var(--ink); font: 600 12px/1 var(--font-label); letter-spacing: .04em; text-transform: uppercase; padding: 7px 12px; border-radius: var(--radius-inner); text-decoration: none; cursor: pointer; }
+    .pill.rust { background: var(--rust); color: var(--on-rust); border-color: var(--rust); }
+    .wrap { max-width: 880px; margin: 32px auto 72px; padding: 0 20px; }
+    .doc { background: var(--paper); border: 1.5px solid var(--line-strong); border-top: 5px solid var(--espresso); border-radius: var(--radius); padding: 52px 58px; }
+    .kicker { font: 600 13px/1 var(--font-label); letter-spacing: .08em; text-transform: uppercase; color: var(--rust); margin: 0 0 10px; }
+    h1 { font: 600 clamp(30px, 4vw, 44px)/1.08 var(--font-display); margin: 0 0 16px; letter-spacing: -.02em; }
+    h1 em { font-style: italic; font-weight: 400; color: var(--rust); }
+    .subtitle { font-size: 19px; line-height: 1.5; color: var(--muted); margin: 0 0 24px; max-width: 62ch; }
+    .meta { font: 500 13px/1.4 var(--font-label); color: var(--muted); border-top: 1px solid var(--line); border-bottom: 4px double var(--line-strong); padding: 12px 0; margin-bottom: 32px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    .toc { background: var(--sand); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 22px; margin-bottom: 36px; }
+    .toc-title { font: 600 12px/1 var(--font-label); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+    .toc ol { margin: 0; padding-left: 20px; columns: 2; column-gap: 28px; font-size: 15px; line-height: 1.75; }
+    .toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line-strong); }
+    .toc a:hover { color: var(--rust); border-bottom-color: var(--rust); }
+    h2 { font: 600 26px/1.2 var(--font-display); margin: 44px 0 14px; padding-top: 22px; border-top: 1.5px solid var(--line); letter-spacing: -.01em; }
+    h3 { font: 600 18px/1.3 var(--font-display); margin: 24px 0 8px; color: var(--ink); }
+    .sec-num { font: 600 12px/1 var(--font-label); letter-spacing: .08em; text-transform: uppercase; color: var(--rust); display: block; margin-bottom: 4px; }
+    .callout { background: var(--sand); border-left: 4px solid var(--rust); padding: 16px 20px; margin: 22px 0; font-size: 15.5px; }
+    .boundary { background: var(--page); border: 1.5px dashed var(--line-strong); border-radius: var(--radius); padding: 14px 18px; margin: 20px 0; font-size: 15px; color: var(--muted); }
+    .boundary strong { color: var(--ink); font: 600 12px/1 var(--font-label); letter-spacing: .06em; text-transform: uppercase; display: block; margin-bottom: 4px; }
+    table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 14.5px; line-height: 1.45; }
+    th { text-align: left; padding: 10px 12px; background: var(--table-head); color: var(--on-table-head); font: 600 12px/1.2 var(--font-label); text-transform: uppercase; letter-spacing: .05em; border-bottom: 1.5px solid var(--ink); }
+    td { padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0; }
+    .card { background: var(--page); border: 1.5px solid var(--line); border-radius: var(--radius); padding: 18px; }
+    .card.top-rust { border-top: 4px solid var(--rust); }
+    .diagram { background: var(--page); border: 1.5px solid var(--line); border-radius: var(--radius); padding: 20px; margin: 24px 0; }
+    .timeline { border-left: 2px solid var(--espresso); padding-left: 22px; margin: 22px 0; }
+    .tl-item { position: relative; margin-bottom: 22px; }
+    .tl-item::before { content: ""; position: absolute; left: -29px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--rust); border: 2px solid var(--paper); }
+    .tl-yr { font: 600 12px/1 var(--font-label); letter-spacing: .06em; text-transform: uppercase; color: var(--rust); }
+    @media (max-width: 720px) { .doc { padding: 24px; } .toc ol { columns: 1; } .grid-2 { grid-template-columns: 1fr; } }
+    @media print {
+      .topbar { display: none; }
+      .wrap { margin: 0; padding: 0; max-width: none; }
+      .doc { border: none; padding: 12px; }
+      h2 { page-break-after: avoid; }
+    }
+  </style>
+</head>
+<body class="sd-root">
+  <header class="topbar">
+    <a class="brand" href="./">← OpsCore <em>Plain-English Field Guide</em></a>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <a class="pill" href="./deck.html">Slide Deck</a>
+      <a class="pill" href="./#sandbox">Try Live Sandbox</a>
+      <button class="pill rust" onclick="window.print()">Print / Save PDF</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article class="doc">
+      <p class="kicker">Distributable Field Guide &amp; White Paper · Plain-English Edition</p>
+      <h1>Making AI Actually Work <em>Inside Real Businesses</em></h1>
+      <p class="subtitle">A plain-spoken guide to the problem of putting AI into daily company work, why most early attempts break, what works right now, where the next five years are headed, and where real businesses will be built.</p>
+
+      <div class="meta">
+        <span>Published December 2026 · OpsCore Deployment Partners</span>
+        <span>Written for operators, buyers, investors &amp; builders — zero insider jargon</span>
+      </div>
+
+      <nav class="toc" aria-label="Contents">
+        <p class="toc-title">What This Guide Covers End-to-End</p>
+        <ol>
+          <li><a href="#s1">What problem is being solved</a></li>
+          <li><a href="#s2">Why it is so hard to get right</a></li>
+          <li><a href="#s3">How people solve it today (state of the art)</a></li>
+          <li><a href="#s4">What a working solution looks like</a></li>
+          <li><a href="#s4b">How it works across all 6 major fields</a></li>
+          <li><a href="#s4c">The 6 stages of real deployment work</a></li>
+          <li><a href="#s5">Where the field is headed (next 3–5 years)</a></li>
+          <li><a href="#s6">Commercial opportunities to build right now</a></li>
+          <li><a href="#s7">What it takes to ship a full product &amp; community</a></li>
+        </ol>
+      </nav>
+
+      <!-- SECTION 1 -->
+      <h2 id="s1"><span class="sec-num">Section 01</span>What Problem Is Actually Being Solved?</h2>
+      <p>Every day, millions of ordinary companies—wholesalers, factories, clinics, freight brokers, insurance offices—run on messy paperwork. A customer emails a three-page PDF order using their own nickname for a part. A supplier sends a bill whose price does not match what the warehouse actually received. A person opens three browser tabs, copies numbers by hand, checks a spreadsheet of rules, and types the result into a twenty-year-old company computer.</p>
+      <p>Over the last few years, AI models became remarkably good at reading messy text and pictures. On a laptop demo, an AI can read a PDF order in two seconds and look almost magical.</p>
+      <p>Yet when companies try to hand that daily work over to AI, almost everything stalls. The problem being solved in this field is <strong>the last mile between a clever demo and dependable daily software</strong>—making AI accurate enough, safe enough, and connected enough that a real business can rely on it every Monday morning without shipping the wrong truckload or paying the wrong bill.</p>
+
+      <div class="callout">
+        <strong>The simple version:</strong> The world does not have a shortage of smart AI models anymore. It has a massive shortage of safe, tested plumbing that connects those models to the messy files, unwritten rules, and old software that run real companies.
+      </div>
+
+      <!-- SECTION 2 -->
+      <h2 id="s2"><span class="sec-num">Section 02</span>Why Is It So Hard? Five Things That Break in Real Life</h2>
+      <p>If an AI can pass a law exam, why does it struggle to type a warehouse order into a company's computer? Five concrete obstacles sit in the way:</p>
+
+      <table>
+        <thead><tr><th>Obstacle</th><th>What Happens in Real Life</th><th>What Must Be Addressed</th></tr></thead>
+        <tbody>
+          <tr><td><strong>1. The 93% Trap</strong></td><td>If a tool gets 93 out of 100 orders right, it looks impressive in a sales meeting—until 7 wrong shipments a day cost more to fix than the tool saves.</td><td>Clear accuracy tests on real company history <em>before</em> turning it on, plus strict stops whenever confidence is low.</td></tr>
+          <tr><td><strong>2. Messy, Changing Inputs</strong></td><td>Every customer uses a different order form, changes layout without warning, or writes "same as last Tuesday" in an email reply.</td><td>Flexible document reading paired with automatic alerts when a customer's format starts causing errors.</td></tr>
+          <tr><td><strong>3. Unwritten Company Rules</strong></td><td>Experienced staff know in their head that "50 gaskets" means 5 boxes of 10, or that a certain customer cannot get a discount below $1,020.</td><td>Hard, plain-code business rule checks (price floors, pack sizes, warehouse stock) that never rely on the AI guessing.</td></tr>
+          <tr><td><strong>4. Old Company Computers</strong></td><td>Most real businesses run on older accounting and inventory software that breaks if an order is sent twice or formatted slightly wrong.</td><td>Safe, duplicate-proof connectors that stage clean records and keep an exact log of every change.</td></tr>
+          <tr><td><strong>5. Accountability &amp; Trust</strong></td><td>No operations manager wants to explain to a customer why a robot silently approved a bad price.</td><td>A clear line between what the computer checks automatically and what a named person signs off on in one click.</td></tr>
+        </tbody>
+      </table>
+
+      <!-- SECTION 3 -->
+      <h2 id="s3"><span class="sec-num">Section 03</span>State of the Art: How People Are Solving This Today</h2>
+      <p>Right now, five different kinds of companies are competing to solve this last-mile gap. Each has real strengths and clear limits:</p>
+
+      <table>
+        <thead><tr><th>Approach</th><th>How They Work</th><th>Where It Works</th><th>Where It Falls Short</th></tr></thead>
+        <tbody>
+          <tr><td><strong>1. Giant Consulting Firms</strong><br/><span style="font-size:12px;color:var(--muted);">(Accenture, Deloitte, McKinsey)</span></td><td>Large teams write multi-month strategy plans and custom builds billed by the hour.</td><td>Giant global corporations needing board-level alignment and big compliance sign-offs.</td><td>Too slow and too expensive ($1M+) for mid-sized businesses; billing by the hour rewards dragging projects out.</td></tr>
+          <tr><td><strong>2. Ready-Made Software Tools</strong><br/><span style="font-size:12px;color:var(--muted);">(Generic PDF / chatbot apps)</span></td><td>One-size-fits-all web apps sold by monthly subscription.</td><td>Simple, identical tasks like summarizing meetings or basic customer chat.</td><td>Breaks on messy industry rules, custom part lists, and older inventory systems.</td></tr>
+          <tr><td><strong>3. Embedded Engineering Teams</strong><br/><span style="font-size:12px;color:var(--muted);">(Palantir-style teams, Distyl, Faculty)</span></td><td>Small squads of senior engineers sit right beside client staff and write custom working software fast.</td><td>High-value, complex operations where custom code pays back millions.</td><td>Expensive to scale; if every customer is built from scratch, margins stay low.</td></tr>
+          <tr><td><strong>4. AI Model Makers' Own Teams</strong><br/><span style="font-size:12px;color:var(--muted);">(Direct lab partner teams)</span></td><td>The companies that build the core AI models send engineers directly to top accounts.</td><td>Cutting-edge custom builds at the largest enterprises.</td><td>Only serves a tiny handful of massive customers; tied to one model maker.</td></tr>
+          <tr><td><strong>5. Repeatable Playbook Firms</strong><br/><span style="font-size:12px;color:var(--muted);">(The emerging winning model)</span></td><td>Pick one industry and one painful workflow, build 80% of the software and safety tests once, and tailor the last 20% in 4–6 weeks.</td><td>Mid-sized and large businesses that want fast, proven results without nine-month projects.</td><td>Requires discipline to say "no" to random custom requests outside the playbook.</td></tr>
+        </tbody>
+      </table>
+
+      <!-- SECTION 4 -->
+      <h2 id="s4"><span class="sec-num">Section 04</span>What a Working Solution Actually Looks Like</h2>
+      <p>The teams consistently getting AI into live daily use—and keeping it running—all converge on the same three-part design. Think of it like an airport security checkpoint rather than an autopilot:</p>
+
+      <div class="diagram">
+        <svg viewBox="0 0 720 155" width="100%" aria-label="Three-step working solution diagram">
+          <rect x="6" y="16" width="210" height="120" rx="6" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.5"/>
+          <text x="18" y="40" font-family="IBM Plex Sans Condensed" font-size="12" font-weight="600" fill="#9a4a22">STEP 1 · READ THE MESS</text>
+          <text x="18" y="64" font-family="Fraunces" font-size="16" font-weight="600" fill="#2b2622">AI Document Reader</text>
+          <text x="18" y="88" font-family="Source Serif 4" font-size="12.5" fill="#5a5047">Reads emails, PDFs &amp; photos</text>
+          <text x="18" y="106" font-family="Source Serif 4" font-size="12.5" fill="#5a5047">Turns them into neat rows</text>
+          <text x="18" y="124" font-family="Source Serif 4" font-size="12.5" fill="#5a5047">Never saves data for training</text>
+
+          <line x1="216" y1="76" x2="250" y2="76" stroke="#3a2e26" stroke-width="1.5"/>
+          <polygon points="250,71 259,76 250,81" fill="#3a2e26"/>
+
+          <rect x="260" y="16" width="210" height="120" rx="6" fill="#f5e6d3" stroke="#9a4a22" stroke-width="2" stroke-dasharray="5 3"/>
+          <text x="272" y="40" font-family="IBM Plex Sans Condensed" font-size="12" font-weight="600" fill="#9a4a22">STEP 2 · CHECK THE RULES</text>
+          <text x="272" y="64" font-family="Fraunces" font-size="16" font-weight="600" fill="#2b2622">Strict Code Guardrails</text>
+          <text x="272" y="88" font-family="Source Serif 4" font-size="12.5" fill="#2b2622">Checks price floor &amp; pack size</text>
+          <text x="272" y="106" font-family="Source Serif 4" font-size="12.5" fill="#2b2622">Checks live warehouse stock</text>
+          <text x="272" y="124" font-family="Source Serif 4" font-size="12.5" fill="#2b2622">Stops 100% of risky orders</text>
+
+          <line x1="470" y1="76" x2="504" y2="76" stroke="#3a2e26" stroke-width="1.5"/>
+          <polygon points="504,71 513,76 504,81" fill="#3a2e26"/>
+
+          <rect x="514" y="16" width="200" height="120" rx="6" fill="#3a2e26" stroke="#3a2e26" stroke-width="1.5"/>
+          <text x="526" y="40" font-family="IBM Plex Sans Condensed" font-size="12" font-weight="600" fill="#e3b98f">STEP 3 · ACT OR ASK</text>
+          <text x="526" y="64" font-family="Fraunces" font-size="16" font-weight="600" fill="#f3ede2">Fast Lane + Human Desk</text>
+          <text x="526" y="88" font-family="Source Serif 4" font-size="12.5" fill="#e5dacb">~80% clean orders post fast</text>
+          <text x="526" y="106" font-family="Source Serif 4" font-size="12.5" fill="#e5dacb">~20% tricky ones go to a rep</text>
+          <text x="526" y="124" font-family="Source Serif 4" font-size="12.5" fill="#e5dacb">Every fix makes tests smarter</text>
+        </svg>
+      </div>
+
+      <p>Before turning the system live, a serious team runs a <strong>48-hour proof test</strong> on 20 real historical files from the customer. If it cannot beat 98.5% accuracy and catch every single pricing or pack-size trap on past orders, it does not touch live operations.</p>
+
+      <!-- SECTION 4B: ALL 6 FIELDS -->
+      <h2 id="s4b"><span class="sec-num">Section 04B · Breadth</span>How Forward-Deployed AI Works Across All 6 Major Fields</h2>
+      <p>The same three-part recipe (read messy inputs → check hard rules → route tricky cases to a named specialist) applies across every paperwork-heavy and operations-heavy industry—only the domain rules and human sign-off roles change:</p>
+
+      <table>
+        <thead><tr><th>Field</th><th>Daily Work Being Automated</th><th>Real-World Trap That Must Be Caught</th><th>Human Who Signs Tricky Cases</th></tr></thead>
+        <tbody>
+          <tr><td><strong>1. Supply Chain &amp; Distribution</strong></td><td>Customer PDF orders, supplier bills, freight claims</td><td>Wrong pack size (pieces vs. 10-packs), below-floor price, out-of-stock item</td><td>Operations Lead</td></tr>
+          <tr><td><strong>2. Healthcare &amp; Clinics</strong></td><td>Insurance pre-approvals, denial appeals, chart summaries</td><td>Missing clinical proof in patient notes, expired coverage, wrong billing code</td><td>Licensed Nurse or Doctor</td></tr>
+          <tr><td><strong>3. Finance &amp; Insurance</strong></td><td>Damage claims review, underwriting triage, account checks</td><td>Claim above dollar authority limit, policy exclusion wording, duplicate claim</td><td>Licensed Claims Adjuster</td></tr>
+          <tr><td><strong>4. Energy, Defense &amp; Field Ops</strong></td><td>Power grid &amp; fleet sensor alerts, repair crew dispatch</td><td>Dangerous heat or voltage spikes requiring physical safety lockout</td><td>Grid &amp; Safety Supervisor</td></tr>
+          <tr><td><strong>5. Legal &amp; Purchasing</strong></td><td>Reviewing supplier contracts and security questionnaires</td><td>Uncapped financial liability clauses or multi-year auto-renewal traps</td><td>Commercial Legal Counsel</td></tr>
+          <tr><td><strong>6. Customer Support &amp; Sales Ops</strong></td><td>Order status replies, small warranty credits, renewal tracking</td><td>Refunds above dollar limits or a top customer threatening to cancel</td><td>Account Escalation Lead</td></tr>
+        </tbody>
+      </table>
+
+      <!-- SECTION 4C: ALL 6 DEPTH STAGES -->
+      <h2 id="s4c"><span class="sec-num">Section 04C · Depth</span>The 6 Stages of Real Forward-Deployed Engineering</h2>
+      <p>Reading a file is only one-sixth of the job. Real production teams own all six stages from first visit to daily upkeep:</p>
+      <ol style="line-height:1.8;">
+        <li><strong>Discovery &amp; Rule Hunting:</strong> Sitting beside frontline staff to uncover the unwritten spreadsheet rules and edge cases nobody wrote in a manual.</li>
+        <li><strong>Connecting Old Databases:</strong> Matching the same customer, part, patient, or machine across four or five older company systems that spell names differently.</li>
+        <li><strong>Multi-Step Action With Undo Safety:</strong> Teaching software to look up stock, check a policy, draft a reply, and stage a clean record—without ever posting duplicates.</li>
+        <li><strong>Safety Tests &amp; Attack Defense:</strong> Testing on past company history before launch, plus blocking outside emails or PDFs that try to trick the AI with hidden instructions.</li>
+        <li><strong>Human Review Desk &amp; Response Timers:</strong> Routing every stopped item to the exact specialist role with a clear countdown timer (15 minutes for urgent items, 60 minutes for routine ones).</li>
+        <li><strong>Smart Cost Routing &amp; Daily Watching:</strong> Sending 80% of simple files to fast, low-cost AI models and only sending the tricky 20% to heavier models—cutting bills by 60–75% while watching daily accuracy for drift.</li>
+      </ol>
+
+      <!-- SECTION 5 -->
+      <h2 id="s5"><span class="sec-num">Section 05</span>Where the Field Is Headed: The Next 3 to 5 Years (2026–2031)</h2>
+      <p>AI models will keep getting faster and cheaper every six months. That means the value will not sit in "who has access to the smartest model"—everyone will have access to strong models. Value will move to <strong>who owns the industry rules, the testing proof, and the customer workflow</strong>.</p>
+
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-yr">Years 1–2 (2026–2027) · The Rise of Vertical Playbook Firms &amp; Acquisitions</div>
+          <p>Companies stop buying vague "AI strategy" decks and demand fixed-price, 6-week deployments with clear dollar payback. Large IT firms and software vendors begin buying specialized playbook teams at software-like prices because they cannot hire that talent fast enough themselves.</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-yr">Years 2–3 (2027–2029) · Open Safety Benchmarks Become Standard</div>
+          <p>Just like crash-test ratings for cars, industries adopt public, open accuracy benchmarks. Buyers stop trusting sales demos and ask: <em>"Show me your score on the open benchmark, and run 20 of my real files in 48 hours."</em> Pricing shifts from monthly seats or hourly billing to paying per clean order or verified outcome.</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-yr">Years 4–5 (2029–2031) · Self-Monitoring Operations &amp; Company-to-Company Flows</div>
+          <p>Instead of one company's AI reading another company's PDF, buyer systems and supplier systems begin negotiating stock, delivery dates, and invoice disputes directly—with humans stepping in only for policy exceptions, new contracts, and high-stakes judgment calls. Systems watch their own accuracy daily and alert owners the moment a form or rule drifts.</p>
+        </div>
+      </div>
+
+      <!-- SECTION 6 -->
+      <h2 id="s6"><span class="sec-num">Section 06</span>Commercial Opportunities: Where Real Businesses Will Be Built</h2>
+      <p>You do not need a billion-dollar data center to build a lasting, profitable company in this wave. Five concrete commercial opportunities are wide open right now:</p>
+
+      <div class="grid-2">
+        <div class="card top-rust">
+          <h3>1. Vertical Playbook Firms ("Boring" High-Paperwork Industries)</h3>
+          <p style="font-size:15px;">Pick one overlooked industry—wholesale supply, freight brokerage, construction estimating, medical billing appeals, commercial insurance claims. Charge a fixed fee to install in 6 weeks, then a steady monthly fee to monitor accuracy and add workflow #2 and #3.</p>
+        </div>
+        <div class="card top-rust">
+          <h3>2. Independent Testing &amp; Safety Benchmarks</h3>
+          <p style="font-size:15px;">Build the trusted, neutral test suite for an industry. Give away the basic test open-source to build community trust; sell automated continuous testing, model-upgrade checks, and compliance reports to enterprises.</p>
+        </div>
+        <div class="card">
+          <h3>3. Safe Bridges for Old Industry Software</h3>
+          <p style="font-size:15px;">Thousands of mid-sized companies run older accounting, warehouse, and clinic systems that are painful to connect to. A reliable, duplicate-proof connector layer sold directly or through software resellers creates sticky recurring revenue.</p>
+        </div>
+        <div class="card">
+          <h3>4. Buying &amp; Upgrading Traditional Service Businesses</h3>
+          <p style="font-size:15px;">Acquire an existing, profitable accounting, logistics, or back-office agency with loyal clients, install repeatable AI playbooks internally, and double its profit margins while keeping the human relationships intact.</p>
+        </div>
+      </div>
+
+      <!-- SECTION 7 -->
+      <h2 id="s7"><span class="sec-num">Section 07</span>What It Takes to Ship a Complete Enterprise Product &amp; Community</h2>
+      <p>Turning a working prototype into a company that enterprise buyers sign, investors back, and builders rally around requires four pillars working together:</p>
+      <ul>
+        <li><strong>The Front Screen People Touch:</strong> Clean, calm design in plain everyday words (never intimidating dashboards), a live sandbox anyone can try in 30 seconds without creating an account, side-by-side document viewing, and honest visual states separating computer checks from human sign-off.</li>
+        <li><strong>The Hidden Engine Underneath:</strong> Isolated customer storage (PostgreSQL with strict row-level separation), real company login (Okta / Microsoft), role-based permissions so an auditor cannot accidentally approve an order, duplicate-proof connectors, and tamper-evident audit logs.</li>
+        <li><strong>The Commercial &amp; Investor Proof Pack:</strong> A 48-hour empirical test report that closes buyers on hard math, a clear Trust Center so IT security teams sign off in days instead of months, and a crisp 12-slide story showing how services cash flow turns into 75%+ recurring software margins.</li>
+        <li><strong>An Open Community Standard:</strong> Publishing the synthetic test dataset and model leaderboard openly (Apache 2.0) so engineers worldwide benchmark models on real messy work and contribute new industry playbooks—turning a single firm into an ecosystem.</li>
+      </ul>
+
+      <div class="boundary">
+        <strong>An Honest Closing Note</strong>
+        No AI tool should be trusted blindly with money, inventory, or customer promises. The companies that win the next five years will not be the ones with the flashiest demos—they will be the ones that make accuracy measurable, keep humans in charge of exceptions, and respect the everyday realities of how real businesses operate.
+      </div>
+    </article>
+  </main>
+</body>
+</html>

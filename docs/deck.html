@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="research-light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Making AI Work Inside Real Businesses — Executive &amp; Marketing Slide Deck</title>
+  <link rel="stylesheet" href="./sd/fonts.css" />
+  <link rel="stylesheet" href="./sd/core.css" />
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--page); color: var(--ink); font-family: var(--font-body); }
+    .deck-bar { position: sticky; top: 0; z-index: 30; height: 50px; background: var(--paper); border-bottom: 1.5px solid var(--line); display: flex; align-items: center; justify-content: space-between; padding: 0 24px; }
+    .brand { font: 600 16px/1 var(--font-display); color: var(--ink); text-decoration: none; }
+    .brand em { font-style: italic; font-weight: 400; color: var(--rust); }
+    .ctrls { display: flex; gap: 8px; align-items: center; }
+    .pill { background: var(--sand); border: 1px solid var(--control-border); color: var(--ink); font: 600 12px/1 var(--font-label); letter-spacing: .04em; text-transform: uppercase; padding: 7px 12px; border-radius: var(--radius-inner); cursor: pointer; text-decoration: none; }
+    .pill.rust { background: var(--rust); color: var(--on-rust); border-color: var(--rust); }
+    .stage { max-width: 1120px; margin: 28px auto; padding: 0 20px; }
+    .slide { display: none; background: var(--paper); border: 1.5px solid var(--line-strong); border-top: 5px solid var(--espresso); border-radius: var(--radius); padding: 46px 54px; min-height: 600px; flex-direction: column; justify-content: space-between; }
+    .slide.active { display: flex; }
+    .slide.dark { background: var(--espresso); color: var(--on-espresso); border-color: var(--espresso); border-top-color: var(--peach); }
+    .kicker { font: 600 13px/1 var(--font-label); letter-spacing: .08em; text-transform: uppercase; color: var(--rust); margin: 0 0 12px; }
+    .slide.dark .kicker { color: var(--peach); }
+    h1 { font: 600 clamp(32px, 4vw, 50px)/1.07 var(--font-display); margin: 0 0 16px; letter-spacing: -.02em; }
+    h1 em, h2 em { font-style: italic; font-weight: 400; color: var(--rust); }
+    .slide.dark h1 em { color: var(--peach); }
+    h2 { font: 600 32px/1.12 var(--font-display); margin: 0 0 14px; letter-spacing: -.015em; }
+    .dek { font-size: 19px; line-height: 1.5; color: var(--muted); max-width: 66ch; margin: 0 0 22px; }
+    .slide.dark .dek { color: var(--on-espresso-muted); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .box { background: var(--page); border: 1.5px solid var(--line); border-radius: var(--radius); padding: 18px; }
+    .box.rust { border-top: 4px solid var(--rust); }
+    .big { font: 400 42px/1 var(--font-display); margin-bottom: 6px; }
+    .slide.dark .big { color: var(--peach); }
+    .foot { display: flex; justify-content: space-between; font: 500 12px/1 var(--font-label); color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; margin-top: 24px; }
+    .slide.dark .foot { border-top-color: rgba(255,255,255,0.16); color: var(--on-espresso-muted); }
+    @media print {
+      .deck-bar { display: none; }
+      .stage { max-width: none; margin: 0; padding: 0; }
+      .slide { display: flex !important; page-break-after: always; min-height: 92vh; }
+    }
+    @media (max-width: 768px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } .slide { padding: 24px; } }
+  </style>
+</head>
+<body class="sd-root">
+  <header class="deck-bar">
+    <a class="brand" href="./">← OpsCore <em>Plain-English Field Deck</em></a>
+    <div class="ctrls">
+      <span id="counter" class="sd-mono" style="font-size:13px;color:var(--muted);">Slide 1 / 12</span>
+      <button class="pill" onclick="move(-1)">← Prev</button>
+      <button class="pill" onclick="move(1)">Next →</button>
+      <a class="pill" href="./guide.html">Read White Paper</a>
+      <button class="pill rust" onclick="window.print()">Print / Save PDF</button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <!-- 1 -->
+    <section class="slide dark active">
+      <div>
+        <p class="kicker">Executive &amp; Marketing Field Deck · Plain-English Edition</p>
+        <h1>Making AI Actually Work<br/><em>Inside Real Businesses</em></h1>
+        <p class="dek">Why clever AI demos fail on Monday morning, what actually gets orders and bills running safely in six weeks, and where the next five years of commercial opportunity sit.</p>
+      </div>
+      <div class="grid-3">
+        <div style="border-top:1px solid var(--peach);padding-top:12px;"><div class="big">80%</div><div style="color:var(--on-espresso-muted);">Routine paperwork handled automatically</div></div>
+        <div style="border-top:1px solid var(--peach);padding-top:12px;"><div class="big">100%</div><div style="color:var(--on-espresso-muted);">Risky price &amp; pack-size traps held for a person</div></div>
+        <div style="border-top:1px solid var(--peach);padding-top:12px;"><div class="big">48 Hrs</div><div style="color:var(--on-espresso-muted);">Proof test on 20 real files before spending a dollar</div></div>
+      </div>
+      <div class="foot"><span>OpsCore Deployment Partners · Distributable Deck</span><span>01 / 10</span></div>
+    </section>
+
+    <!-- 2 -->
+    <section class="slide">
+      <div>
+        <p class="kicker">02 · The Everyday Problem</p>
+        <h2>Real companies still run on <em>messy PDFs and hand-typing</em></h2>
+        <p class="dek">Wholesalers, factories, clinics, and freight offices receive hundreds of emailed PDFs every week. Skilled staff spend hours copying numbers into twenty-year-old order computers.</p>
+        <div class="grid-2">
+          <div class="box"><strong>What People Do Today</strong><p style="font-size:15px;color:var(--muted);">Open an email, decode a customer's nickname for a part, check if "50" means 50 pieces or 50 boxes of ten, verify warehouse stock, and type every line by hand—taking 12 minutes per order with 3–8% errors.</p></div>
+          <div class="box rust"><strong>The Real Gap</strong><p style="font-size:15px;">AI can read the PDF in two seconds—but connecting that reading safely to old company software and unwritten business rules is where almost every project breaks.</p></div>
+        </div>
+      </div>
+      <div class="foot"><span>The Problem</span><span>02 / 10</span></div>
+    </section>
+
+    <!-- 3 -->
+    <section class="slide">
+      <div>
+        <p class="kicker">03 · Why It Is Hard</p>
+        <h2>The 93% Trap: <em>Almost Right Is Broken in Business</em></h2>
+        <p class="dek">Getting 93 out of 100 orders right sounds impressive—until 7 wrong shipments a day anger customers and cost more to fix than typing by hand.</p>
+        <div class="grid-3">
+          <div class="box"><strong>Changing Forms</strong><p style="font-size:14.5px;color:var(--muted);">Every customer uses a different layout and changes it without telling anyone.</p></div>
+          <div class="box rust"><strong>Unwritten Rules</strong><p style="font-size:14.5px;">Minimum prices, pack sizes, and stock limits live in staff memory, not inside the AI.</p></div>
+          <div class="box"><strong>Accountability</strong><p style="font-size:14.5px;color:var(--muted);">Managers need to know exactly what the computer checked and what a human approved.</p></div>
+        </div>
+      </div>
+      <div class="foot"><span>Why It Is Hard</span><span>03 / 10</span></div>
+    </section>
+
+    <!-- 4 -->
+    <section class="slide">
+      <div>
+        <p class="kicker">04 · State of the Art Today</p>
+        <h2>Why Big Consultants &amp; Generic Apps <em>Miss the Middle</em></h2>
+        <div class="grid-3">
+          <div class="box"><strong>Big Consulting Firms</strong><p style="font-size:14.5px;color:var(--muted);">Take 9 months, charge $1M+, and bill by the hour—too slow and costly for mid-sized businesses.</p></div>
+          <div class="box"><strong>Generic Software Apps</strong><p style="font-size:14.5px;color:var(--muted);">Great for meeting notes, but break on custom part lists, price floors, and older inventory systems.</p></div>
+          <div class="box rust"><strong>Repeatable Playbook Firms</strong><p style="font-size:14.5px;">Build 80% of the industry plumbing and safety tests once, then tailor the last 20% in 6 weeks for a fixed price.</p></div>
+        </div>
+      </div>
+      <div class="foot"><span>State of the Art</span><span>04 / 10</span></div>
+    </section>
+
+    <!-- 5 -->
+    <section class="slide">
+      <div>
+        <p class="kicker">05 · What Actually Works</p>
+        <h2>Three Simple Layers: <em>Read, Check Rules, Ask a Human</em></h2>
+        <div class="grid-3">
+          <div class="box"><strong>1. AI Reader</strong><p style="font-size:14.5px;color:var(--muted);">Reads messy emails and PDFs in under two seconds without ever saving customer data for model training.</p></div>
+          <div class="box rust"><strong>2. Strict Code Rules</strong><p style="font-size:14.5px;">Plain code checks price floors, pack sizes, and stock. Risky orders are stopped 100% of the time.</p></div>
+          <div class="box"><strong>3. One-Click Human Desk</strong><p style="font-size:14.5px;color:var(--muted);">80% clean orders post automatically. Staff review only the tricky 20% side-by-side with the original PDF.</p></div>
+        </div>
+      </div>
+      <div class="foot"><span>The Working Solution</span><span>05 / 10</span></div>
+    </section>
+
+    <!-- 6 -->
+    <section class="slide">
+      <div>
+        <p class="kicker">06 · Breadth Across All 6 Major Fields</p>
+        <h2>One Shared Engine, <em>Six High-Paperwork Industries</em></h2>
+        <div class="grid-3">
+          <div class="box rust"><strong>1. Supply Chain</strong><p style="font-size:13.5px;">PDF orders &amp; supplier bills · Stops pack-size &amp; price-floor traps.</p></div>
+          <div class="box"><strong>2. Healthcare</strong><p style="font-size:13.5px;color:var(--muted);">Insurance pre-approvals · Stops missing clinical proof for nurses.</p></div>
+          <div class="box"><strong>3. Insurance &amp; Finance</strong><p style="font-size:13.5px;color:var(--muted);">Claims triage · Stops policy exclusions &amp; high-dollar reserves.</p></div>
+          <div class="box"><strong>4. Energy &amp; Field Ops</strong><p style="font-size:13.5px;color:var(--muted);">Grid &amp; fleet sensors · Enforces physical safety lockouts.</p></div>
+          <div class="box"><strong>5. Legal &amp; Purchasing</strong><p style="font-size:13.5px;color:var(--muted);">Contract review · Flags uncapped liability &amp; renewal traps.</p></div>
+          <div class="box"><strong>6. Support &amp; Sales Ops</strong><p style="font-size:13.5px;color:var(--muted);">Ticket &amp; credit desk · Escalates big refunds &amp; VIP churn risk.</p></div>
+        </div>
+      </div>
+      <div class="foot"><span>All 6 Industry Fields</span><span>06 / 12</span></div>
+    </section>
+
+    <!-- 7 -->
+    <section class="slide">
+      <div>
+        <p class="kicker">07 · Depth Across All 6 Lifecycle Stages</p>
+        <h2>Reading a File Is Only <em>One-Sixth of the Job</em></h2>
+        <div class="grid-3">
+          <div class="box"><strong>1. Rule Hunting</strong><p style="font-size:13.5px;color:var(--muted);">Uncover unwritten tribal rules beside frontline staff.</p></div>
+          <div class="box"><strong>2. Database Matching</strong><p style="font-size:13.5px;color:var(--muted);">Link messy names across old inventory, billing &amp; CRM systems.</p></div>
+          <div class="box"><strong>3. Safe Multi-Step Action</strong><p style="font-size:13.5px;color:var(--muted);">Stage clean records with duplicate-proof keys.</p></div>
+          <div class="box rust"><strong>4. Attack &amp; Accuracy Tests</strong><p style="font-size:13.5px;">Block trick instructions in external files; test on past history.</p></div>
+          <div class="box"><strong>5. Specialist Timers</strong><p style="font-size:13.5px;color:var(--muted);">Route stopped items to named roles with 15-min urgent timers.</p></div>
+          <div class="box rust"><strong>6. Smart Cost Routing</strong><p style="font-size:13.5px;">Route 80% routine work to fast cheap models; cut bills 60–75%.</p></div>
+        </div>
+      </div>
+      <div class="foot"><span>All 6 Lifecycle Stages</span><span>07 / 12</span></div>
+    </section>
+
+    <!-- 8 -->
+    <section class="slide">
+      <div>
+        <p class="kicker">08 · Proof Before Payment</p>
+        <h2>The 48-Hour Proof Test <em>Replaces Sales Hype</em></h2>
+        <p class="dek">Instead of asking a buyer to trust a pitch, we run 20 of their real past orders through our test bench in 48 hours and hand back an exact accuracy and dollar-savings report.</p>
+        <div class="grid-2">
+          <div class="box rust"><div class="big">98.5%+</div><p style="font-size:15px;">Required field accuracy on real company history before any order touches the live system.</p></div>
+          <div class="box"><div class="big">3.8 mo</div><p style="font-size:15px;color:var(--muted);">Typical payback period for a 450-order/week distributor freeing ~3,700 hours of manual typing every year.</p></div>
+        </div>
+      </div>
+      <div class="foot"><span>Empirical Proof</span><span>06 / 10</span></div>
+    </section>
+
+    <!-- 7 -->
+    <section class="slide">
+      <div>
+        <p class="kicker">07 · Next 3 to 5 Years (2026–2031)</p>
+        <h2>Where This Entire Field <em>Is Headed</em></h2>
+        <div class="grid-3">
+          <div class="box"><strong>Years 1–2 (2026–2027)</strong><p style="font-size:14.5px;color:var(--muted);">Fixed-price vertical playbook firms win mid-sized buyers; large tech and IT firms acquire top deployment teams.</p></div>
+          <div class="box rust"><strong>Years 2–3 (2027–2029)</strong><p style="font-size:14.5px;">Open accuracy benchmarks become the industry crash-test rating; pricing shifts from hours to clean outcomes.</p></div>
+          <div class="box"><strong>Years 4–5 (2029–2031)</strong><p style="font-size:14.5px;color:var(--muted);">Self-monitoring operations detect drifting forms automatically; buyer and supplier computers settle routine orders directly.</p></div>
+        </div>
+      </div>
+      <div class="foot"><span>3–5 Year Outlook</span><span>07 / 10</span></div>
+    </section>
+
+    <!-- 8 -->
+    <section class="slide">
+      <div>
+        <p class="kicker">08 · Commercial Opportunities</p>
+        <h2>Four Real Businesses <em>Wide Open Right Now</em></h2>
+        <div class="grid-2">
+          <div class="box rust"><strong>1. Vertical Playbook Firms</strong><p style="font-size:14.5px;">Wholesale supply, freight, medical billing appeals, insurance claims—fixed 6-week install + sticky monthly monitoring.</p></div>
+          <div class="box"><strong>2. Independent Safety Benchmarks</strong><p style="font-size:14.5px;color:var(--muted);">Open-source industry tests that attract builders, paired with paid continuous safety monitoring for enterprises.</p></div>
+          <div class="box"><strong>3. Bridges for Old Software</strong><p style="font-size:14.5px;color:var(--muted);">Duplicate-proof connectors for twenty-year-old warehouse, accounting, and clinic systems sold via resellers.</p></div>
+          <div class="box rust"><strong>4. Buying &amp; Upgrading Agencies</strong><p style="font-size:14.5px;">Acquire profitable back-office service businesses and double margins with repeatable internal playbooks.</p></div>
+        </div>
+      </div>
+      <div class="foot"><span>Commercial Opportunities</span><span>08 / 10</span></div>
+    </section>
+
+    <!-- 9 -->
+    <section class="slide">
+      <div>
+        <p class="kicker">09 · Building a Full Product &amp; Community</p>
+        <h2>What Turns a Tool Into an <em>Enterprise Platform</em></h2>
+        <div class="grid-2">
+          <div class="box"><strong>Front Experience &amp; Trust</strong><p style="font-size:14.5px;color:var(--muted);">Plain-English screens, a 30-second no-login sandbox, side-by-side PDF viewing, and a public Trust Center so security teams approve fast.</p></div>
+          <div class="box rust"><strong>Open Community Engine</strong><p style="font-size:14.5px;">Open-source the test dataset and public model leaderboard so engineers worldwide test models honestly and contribute new industry playbooks.</p></div>
+        </div>
+      </div>
+      <div class="foot"><span>Product &amp; Community</span><span>09 / 10</span></div>
+    </section>
+
+    <!-- 10 -->
+    <section class="slide dark">
+      <div>
+        <p class="kicker">10 · Try It Yourself Today</p>
+        <h1>Don't Take Our Word for It —<br/><em>Test the Live Sandbox in 30 Seconds</em></h1>
+        <p class="dek">Explore live order intake, trigger a price-floor stop, inspect 3-way invoice matching, or send 20 redacted files for your own 48-hour accuracy report.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px;">
+          <a class="pill rust" style="padding:12px 18px;font-size:13px;" href="./#sandbox">Open Live Sandbox →</a>
+          <a class="pill" style="padding:12px 18px;font-size:13px;" href="./guide.html">Read Full Plain-English White Paper</a>
+          <a class="pill" style="padding:12px 18px;font-size:13px;" href="https://github.com/mehtama1234/opscore-eval">Star on GitHub ↗</a>
+        </div>
+      </div>
+      <div class="foot"><span>OpsCore Deployment Partners · founders@opscore.ai</span><span>10 / 10</span></div>
+    </section>
+  </main>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    let idx = 0;
+    function show(n) {
+      idx = Math.max(0, Math.min(slides.length - 1, n));
+      slides.forEach((s, i) => s.classList.toggle("active", i === idx));
+      document.getElementById("counter").textContent = `Slide ${idx + 1} / ${slides.length}`;
+    }
+    function move(d) { show(idx + d); }
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === " ") move(1);
+      if (e.key === "ArrowLeft") move(-1);
+    });
+  </script>
+</body>
+</html>
