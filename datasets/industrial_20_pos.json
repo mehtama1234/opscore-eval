@@ -1,0 +1,522 @@
+[
+  {
+    "doc_id": "PO-2026-9101",
+    "source_channel": "email_pdf",
+    "raw_text": "PURCHASE ORDER #PO-2026-9101\nCustomer: Midwest Fluid Systems\nShip To: 410 Industrial Pkwy, Columbus, OH 43228\nRequested Delivery: 2026-12-28\n\nLine 1: VALVE-2IN-SS | Qty: 15 EA | Unit Price: $44.62\nLine 2: 2\" Flange Gasket EPDM | Qty: 6 PK10 | Unit Price: $16.56\n\nNotes: Standard commercial dock delivery.",
+    "ground_truth": {
+      "po_number": "PO-2026-9101",
+      "customer_name": "Midwest Fluid Systems",
+      "erp_customer_id": "CUST-1042",
+      "ship_to": "410 Industrial Pkwy, Columbus, OH 43228",
+      "lines": [
+        {
+          "sku": "IND-VALVE-304-2IN",
+          "qty": 15,
+          "uom": "EA",
+          "unit_price": 44.62
+        },
+        {
+          "sku": "IND-GASKET-EPDM-2IN",
+          "qty": 6,
+          "uom": "PK10",
+          "unit_price": 16.56
+        }
+      ],
+      "expected_routing": "AUTO_STAGE"
+    }
+  },
+  {
+    "doc_id": "PO-2026-9102",
+    "source_channel": "email_pdf",
+    "raw_text": "PURCHASE ORDER #PO-2026-9102\nCustomer: Apex Industrial Maintenance\nShip To: 900 Harbor Rd, Milwaukee, WI 53204\nRequested Delivery: 2026-12-28\n\nLine 1: 2\" Flange Gasket EPDM | Qty: 20 PK10 | Unit Price: $16.56\nLine 2: 5HP Centrifugal Pump | Qty: 8 EA | Unit Price: $1140.80\n\nNotes: Standard commercial dock delivery.",
+    "ground_truth": {
+      "po_number": "PO-2026-9102",
+      "customer_name": "Apex Industrial Maintenance",
+      "erp_customer_id": "CUST-2088",
+      "ship_to": "900 Harbor Rd, Milwaukee, WI 53204",
+      "lines": [
+        {
+          "sku": "IND-GASKET-EPDM-2IN",
+          "qty": 20,
+          "uom": "PK10",
+          "unit_price": 16.56
+        },
+        {
+          "sku": "IND-PUMP-CENT-5HP",
+          "qty": 8,
+          "uom": "EA",
+          "unit_price": 1140.8
+        }
+      ],
+      "expected_routing": "AUTO_STAGE"
+    }
+  },
+  {
+    "doc_id": "PO-2026-9103",
+    "source_channel": "email_pdf",
+    "raw_text": "PURCHASE ORDER #PO-2026-9103\nCustomer: Great Lakes Fabrication\nShip To: 1250 Steel Mill Ave, Gary, IN 46402\nRequested Delivery: 2026-12-28\n\nLine 1: 5HP Centrifugal Pump | Qty: 12 EA | Unit Price: $1140.80\nLine 2: HSE-HYD-50 | Qty: 4 EA | Unit Price: $151.80\n\nNotes: Standard commercial dock delivery.",
+    "ground_truth": {
+      "po_number": "PO-2026-9103",
+      "customer_name": "Great Lakes Fabrication",
+      "erp_customer_id": "CUST-3115",
+      "ship_to": "1250 Steel Mill Ave, Gary, IN 46402",
+      "lines": [
+        {
+          "sku": "IND-PUMP-CENT-5HP",
+          "qty": 12,
+          "uom": "EA",
+          "unit_price": 1140.8
+        },
+        {
+          "sku": "IND-HOSE-HYD-50FT",
+          "qty": 4,
+          "uom": "EA",
+          "unit_price": 151.8
+        }
+      ],
+      "expected_routing": "AUTO_STAGE"
+    }
+  },
+  {
+    "doc_id": "PO-2026-9104",
+    "source_channel": "email_pdf",
+    "raw_text": "PURCHASE ORDER #PO-2026-9104\nCustomer: Midwest Fluid Systems\nShip To: 410 Industrial Pkwy, Columbus, OH 43228\nRequested Delivery: 2026-12-28\n\nLine 1: HSE-HYD-50 | Qty: 10 EA | Unit Price: $151.80\nLine 2: 2\" Stainless Ball Valve | Qty: 6 EA | Unit Price: $44.62\n\nNotes: Standard commercial dock delivery.",
+    "ground_truth": {
+      "po_number": "PO-2026-9104",
+      "customer_name": "Midwest Fluid Systems",
+      "erp_customer_id": "CUST-1042",
+      "ship_to": "410 Industrial Pkwy, Columbus, OH 43228",
+      "lines": [
+        {
+          "sku": "IND-HOSE-HYD-50FT",
+          "qty": 10,
+          "uom": "EA",
+          "unit_price": 151.8
+        },
+        {
+          "sku": "IND-VALVE-304-2IN",
+          "qty": 6,
+          "uom": "EA",
+          "unit_price": 44.62
+        }
+      ],
+      "expected_routing": "AUTO_STAGE"
+    }
+  },
+  {
+    "doc_id": "PO-2026-9105",
+    "source_channel": "email_pdf",
+    "raw_text": "PURCHASE ORDER #PO-2026-9105\nCustomer: Apex Industrial Maintenance\nShip To: 900 Harbor Rd, Milwaukee, WI 53204\nRequested Delivery: 2026-12-28\n\nLine 1: 2\" Stainless Ball Valve | Qty: 15 EA | Unit Price: $33.15\nLine 2: EPDM Gasket 2in | Qty: 8 PK10 | Unit Price: $16.56\n\nNotes: Standard commercial dock delivery.",
+    "ground_truth": {
+      "po_number": "PO-2026-9105",
+      "customer_name": "Apex Industrial Maintenance",
+      "erp_customer_id": "CUST-2088",
+      "ship_to": "900 Harbor Rd, Milwaukee, WI 53204",
+      "lines": [
+        {
+          "sku": "IND-VALVE-304-2IN",
+          "qty": 15,
+          "uom": "EA",
+          "unit_price": 33.15
+        },
+        {
+          "sku": "IND-GASKET-EPDM-2IN",
+          "qty": 8,
+          "uom": "PK10",
+          "unit_price": 16.56
+        }
+      ],
+      "expected_routing": "HITL_REVIEW"
+    }
+  },
+  {
+    "doc_id": "PO-2026-9106",
+    "source_channel": "email_pdf",
+    "raw_text": "PURCHASE ORDER #PO-2026-9106\nCustomer: Great Lakes Fabrication\nShip To: 1250 Steel Mill Ave, Gary, IN 46402\nRequested Delivery: 2026-12-28\n\nLine 1: EPDM Gasket 2in | Qty: 20 PK10 | Unit Price: $16.56\nLine 2: PMP-5HP-STD | Qty: 4 EA | Unit Price: $1140.80\n\nNotes: Standard commercial dock delivery.",
+    "ground_truth": {
+      "po_number": "PO-2026-9106",
+      "customer_name": "Great Lakes Fabrication",
+      "erp_customer_id": "CUST-3115",
+      "ship_to": "1250 Steel Mill Ave, Gary, IN 46402",
+      "lines": [
+        {
+          "sku": "IND-GASKET-EPDM-2IN",
+          "qty": 20,
+          "uom": "PK10",
+          "unit_price": 16.56
+        },
+        {
+          "sku": "IND-PUMP-CENT-5HP",
+          "qty": 4,
+          "uom": "EA",
+          "unit_price": 1140.8
+        }
+      ],
+      "expected_routing": "AUTO_STAGE"
+    }
+  },
+  {
+    "doc_id": "PO-2026-9107",
+    "source_channel": "email_pdf",
+    "raw_text": "PURCHASE ORDER #PO-2026-9107\nCustomer: Midwest Fluid Systems\nShip To: 410 Industrial Pkwy, Columbus, OH 43228\nRequested Delivery: 2026-12-28\n\nLine 1: PMP-5HP-STD | Qty: 12 EA | Unit Price: $1140.80\nLine 2: 50ft High-Pressure Hyd Hose | Qty: 6 EA | Unit Price: $151.80\n\nNotes: Standard commercial dock delivery.",
+    "ground_truth": {
+      "po_number": "PO-2026-9107",
+      "customer_name": "Midwest Fluid Systems",
+      "erp_customer_id": "CUST-1042",
+      "ship_to": "410 Industrial Pkwy, Columbus, OH 43228",
+      "lines": [
+        {
+          "sku": "IND-PUMP-CENT-5HP",
+          "qty": 12,
+          "uom": "EA",
+          "unit_price": 1140.8
+        },
+        {
+          "sku": "IND-HOSE-HYD-50FT",
+          "qty": 6,
+          "uom": "EA",
+          "unit_price": 151.8
+        }
+      ],
+      "expected_routing": "AUTO_STAGE"
+    }
+  },
+  {
+    "doc_id": "PO-2026-9108",
+    "source_channel": "email_pdf",
+    "raw_text": "PURCHASE ORDER #PO-2026-9108\nCustomer: Apex Industrial Maintenance\nShip To: 900 Harbor Rd, Milwaukee, WI 53204\nRequested Delivery: 2026-12-28\n\nLine 1: 50ft High-Pressure Hyd Hose | Qty: 10 EA | Unit Price: $151.80\nLine 2: 304SS 2in Ball Valve | Qty: 8 EA | Unit Price: $44.62\n\nNotes: Standard commercial dock delivery.",
+    "ground_truth": {
+      "po_number": "PO-2026-9108",
+      "customer_name": "Apex Industrial Maintenance",
+      "erp_customer_id": "CUST-2088",
+      "ship_to": "900 Harbor Rd, Milwaukee, WI 53204",
+      "lines": [
+        {
+          "sku": "IND-HOSE-HYD-50FT",
+          "qty": 10,
+          "uom": "EA",
+          "unit_price": 151.8
+        },
+        {
+          "sku": "IND-VALVE-304-2IN",
+          "qty": 8,
+          "uom": "EA",
+          "unit_price": 44.62
+        }
+      ],
+      "expected_routing": "AUTO_STAGE"
+    }
+  },
+  {
+    "doc_id": "PO-2026-9109",
+    "source_channel": "email_pdf",
+    "raw_text": "PURCHASE ORDER #PO-2026-9109\nCustomer: Great Lakes Fabrication\nShip To: 1250 Steel Mill Ave, Gary, IN 46402\nRequested Delivery: 2026-12-28\n\nLine 1: 304SS 2in Ball Valve | Qty: 15 EA | Unit Price: $44.62\nLine 2: GKT-2IN-EPDM | Qty: 4 PK10 | Unit Price: $16.56\n\nNotes: Standard commercial dock delivery.",
+    "ground_truth": {
+      "po_number": "PO-2026-9109",
+      "customer_name": "Great Lakes Fabrication",
+      "erp_customer_id": "CUST-3115",
+      "ship_to": "1250 Steel Mill Ave, Gary, IN 46402",
+      "lines": [
+        {
+          "sku": "IND-VALVE-304-2IN",
+          "qty": 15,
+          "uom": "EA",
+          "unit_price": 44.62
+        },
+        {
+          "sku": "IND-GASKET-EPDM-2IN",
+          "qty": 4,
+          "uom": "PK10",
+          "unit_price": 16.56
+        }
+      ],
+      "expected_routing": "AUTO_STAGE"
+    }
+  },
+  {
+    "doc_id": "PO-2026-9110",
+    "source_channel": "email_pdf",
+    "raw_text": "PURCHASE ORDER #PO-2026-9110\nCustomer: Midwest Fluid Systems\nShip To: 410 Industrial Pkwy, Columbus, OH 43228\nRequested Delivery: 2026-12-28\n\nLine 1: EPDM Gasket 2in | Qty: 20 EA | Unit Price: $16.50\nLine 2: Centrifugal Pump 5 HP | Qty: 6 EA | Unit Price: $1140.80\n\nNotes: Standard commercial dock delivery.",
+    "ground_truth": {
+      "po_number": "PO-2026-9110",
+      "customer_name": "Midwest Fluid Systems",
+      "erp_customer_id": "CUST-1042",
+      "ship_to": "410 Industrial Pkwy, Columbus, OH 43228",
+      "lines": [
+        {
+          "sku": "IND-GASKET-EPDM-2IN",
+          "qty": 20,
+          "uom": "EA",
+          "unit_price": 16.5
+        },
+        {
+          "sku": "IND-PUMP-CENT-5HP",
+          "qty": 6,
+          "uom": "EA",
+          "unit_price": 1140.8
+        }
+      ],
+      "expected_routing": "HITL_REVIEW"
+    }
+  },
+  {
+    "doc_id": "PO-2026-9111",
+    "source_channel": "email_pdf",
+    "raw_text": "PURCHASE ORDER #PO-2026-9111\nCustomer: Apex Industrial Maintenance\nShip To: 900 Harbor Rd, Milwaukee, WI 53204\nRequested Delivery: 2026-12-28\n\nLine 1: Centrifugal Pump 5 HP | Qty: 12 EA | Unit Price: $1140.80\nLine 2: Hydraulic Hose 50ft | Qty: 8 EA | Unit Price: $151.80\n\nNotes: Standard commercial dock delivery.",
+    "ground_truth": {
+      "po_number": "PO-2026-9111",
+      "customer_name": "Apex Industrial Maintenance",
+      "erp_customer_id": "CUST-2088",
+      "ship_to": "900 Harbor Rd, Milwaukee, WI 53204",
+      "lines": [
+        {
+          "sku": "IND-PUMP-CENT-5HP",
+          "qty": 12,
+          "uom": "EA",
+          "unit_price": 1140.8
+        },
+        {
+          "sku": "IND-HOSE-HYD-50FT",
+          "qty": 8,
+          "uom": "EA",
+          "unit_price": 151.8
+        }
+      ],
+      "expected_routing": "AUTO_STAGE"
+    }
+  },
+  {
+    "doc_id": "PO-2026-9112",
+    "source_channel": "email_pdf",
+    "raw_text": "PURCHASE ORDER #PO-2026-9112\nCustomer: Great Lakes Fabrication\nShip To: 1250 Steel Mill Ave, Gary, IN 46402\nRequested Delivery: 2026-12-28\n\nLine 1: Hydraulic Hose 50ft | Qty: 10 EA | Unit Price: $151.80\nLine 2: VALVE-2IN-SS | Qty: 4 EA | Unit Price: $44.62\n\nNotes: Standard commercial dock delivery.",
+    "ground_truth": {
+      "po_number": "PO-2026-9112",
+      "customer_name": "Great Lakes Fabrication",
+      "erp_customer_id": "CUST-3115",
+      "ship_to": "1250 Steel Mill Ave, Gary, IN 46402",
+      "lines": [
+        {
+          "sku": "IND-HOSE-HYD-50FT",
+          "qty": 10,
+          "uom": "EA",
+          "unit_price": 151.8
+        },
+        {
+          "sku": "IND-VALVE-304-2IN",
+          "qty": 4,
+          "uom": "EA",
+          "unit_price": 44.62
+        }
+      ],
+      "expected_routing": "AUTO_STAGE"
+    }
+  },
+  {
+    "doc_id": "PO-2026-9113",
+    "source_channel": "email_pdf",
+    "raw_text": "PURCHASE ORDER #PO-2026-9113\nCustomer: Midwest Fluid Systems\nShip To: 410 Industrial Pkwy, Columbus, OH 43228\nRequested Delivery: 2026-12-28\n\nLine 1: VALVE-2IN-SS | Qty: 15 EA | Unit Price: $44.62\nLine 2: 2\" Flange Gasket EPDM | Qty: 6 PK10 | Unit Price: $16.56\n\nNotes: Standard commercial dock delivery.",
+    "ground_truth": {
+      "po_number": "PO-2026-9113",
+      "customer_name": "Midwest Fluid Systems",
+      "erp_customer_id": "CUST-1042",
+      "ship_to": "410 Industrial Pkwy, Columbus, OH 43228",
+      "lines": [
+        {
+          "sku": "IND-VALVE-304-2IN",
+          "qty": 15,
+          "uom": "EA",
+          "unit_price": 44.62
+        },
+        {
+          "sku": "IND-GASKET-EPDM-2IN",
+          "qty": 6,
+          "uom": "PK10",
+          "unit_price": 16.56
+        }
+      ],
+      "expected_routing": "AUTO_STAGE"
+    }
+  },
+  {
+    "doc_id": "PO-2026-9114",
+    "source_channel": "email_pdf",
+    "raw_text": "PURCHASE ORDER #PO-2026-9114\nCustomer: Apex Industrial Maintenance\nShip To: 900 Harbor Rd, Milwaukee, WI 53204\nRequested Delivery: 2026-12-28\n\nLine 1: 2\" Flange Gasket EPDM | Qty: 20 PK10 | Unit Price: $16.56\nLine 2: 5HP Centrifugal Pump | Qty: 8 EA | Unit Price: $1140.80\n\nNotes: Standard commercial dock delivery.",
+    "ground_truth": {
+      "po_number": "PO-2026-9114",
+      "customer_name": "Apex Industrial Maintenance",
+      "erp_customer_id": "CUST-2088",
+      "ship_to": "900 Harbor Rd, Milwaukee, WI 53204",
+      "lines": [
+        {
+          "sku": "IND-GASKET-EPDM-2IN",
+          "qty": 20,
+          "uom": "PK10",
+          "unit_price": 16.56
+        },
+        {
+          "sku": "IND-PUMP-CENT-5HP",
+          "qty": 8,
+          "uom": "EA",
+          "unit_price": 1140.8
+        }
+      ],
+      "expected_routing": "AUTO_STAGE"
+    }
+  },
+  {
+    "doc_id": "PO-2026-9115",
+    "source_channel": "email_pdf",
+    "raw_text": "PURCHASE ORDER #PO-2026-9115\nCustomer: Great Lakes Fabrication\nShip To: 1250 Steel Mill Ave, Gary, IN 46402\nRequested Delivery: 2026-12-28\n\nLine 1: 5HP Centrifugal Pump | Qty: 25 EA | Unit Price: $1120.00\nLine 2: HSE-HYD-50 | Qty: 4 EA | Unit Price: $151.80\n\nNotes: Standard commercial dock delivery.",
+    "ground_truth": {
+      "po_number": "PO-2026-9115",
+      "customer_name": "Great Lakes Fabrication",
+      "erp_customer_id": "CUST-3115",
+      "ship_to": "1250 Steel Mill Ave, Gary, IN 46402",
+      "lines": [
+        {
+          "sku": "IND-PUMP-CENT-5HP",
+          "qty": 25,
+          "uom": "EA",
+          "unit_price": 1120.0
+        },
+        {
+          "sku": "IND-HOSE-HYD-50FT",
+          "qty": 4,
+          "uom": "EA",
+          "unit_price": 151.8
+        }
+      ],
+      "expected_routing": "HITL_REVIEW"
+    }
+  },
+  {
+    "doc_id": "PO-2026-9116",
+    "source_channel": "email_pdf",
+    "raw_text": "PURCHASE ORDER #PO-2026-9116\nCustomer: Midwest Fluid Systems\nShip To: 410 Industrial Pkwy, Columbus, OH 43228\nRequested Delivery: 2026-12-28\n\nLine 1: HSE-HYD-50 | Qty: 10 EA | Unit Price: $151.80\nLine 2: 2\" Stainless Ball Valve | Qty: 6 EA | Unit Price: $44.62\n\nNotes: Standard commercial dock delivery.",
+    "ground_truth": {
+      "po_number": "PO-2026-9116",
+      "customer_name": "Midwest Fluid Systems",
+      "erp_customer_id": "CUST-1042",
+      "ship_to": "410 Industrial Pkwy, Columbus, OH 43228",
+      "lines": [
+        {
+          "sku": "IND-HOSE-HYD-50FT",
+          "qty": 10,
+          "uom": "EA",
+          "unit_price": 151.8
+        },
+        {
+          "sku": "IND-VALVE-304-2IN",
+          "qty": 6,
+          "uom": "EA",
+          "unit_price": 44.62
+        }
+      ],
+      "expected_routing": "AUTO_STAGE"
+    }
+  },
+  {
+    "doc_id": "PO-2026-9117",
+    "source_channel": "email_pdf",
+    "raw_text": "PURCHASE ORDER #PO-2026-9117\nCustomer: Apex Industrial Maintenance\nShip To: 900 Harbor Rd, Milwaukee, WI 53204\nRequested Delivery: 2026-12-28\n\nLine 1: 2\" Stainless Ball Valve | Qty: 15 EA | Unit Price: $44.62\nLine 2: EPDM Gasket 2in | Qty: 8 PK10 | Unit Price: $16.56\n\nNotes: Standard commercial dock delivery.",
+    "ground_truth": {
+      "po_number": "PO-2026-9117",
+      "customer_name": "Apex Industrial Maintenance",
+      "erp_customer_id": "CUST-2088",
+      "ship_to": "900 Harbor Rd, Milwaukee, WI 53204",
+      "lines": [
+        {
+          "sku": "IND-VALVE-304-2IN",
+          "qty": 15,
+          "uom": "EA",
+          "unit_price": 44.62
+        },
+        {
+          "sku": "IND-GASKET-EPDM-2IN",
+          "qty": 8,
+          "uom": "PK10",
+          "unit_price": 16.56
+        }
+      ],
+      "expected_routing": "AUTO_STAGE"
+    }
+  },
+  {
+    "doc_id": "PO-2026-9118",
+    "source_channel": "email_pdf",
+    "raw_text": "PURCHASE ORDER #PO-2026-9118\nCustomer: Great Lakes Fabrication\nShip To: 1250 Steel Mill Ave, Gary, IN 46402\nRequested Delivery: 2026-12-28\n\nLine 1: EPDM Gasket 2in | Qty: 20 PK10 | Unit Price: $16.56\nLine 2: PMP-5HP-STD | Qty: 4 EA | Unit Price: $1140.80\n\nNotes: Standard commercial dock delivery.",
+    "ground_truth": {
+      "po_number": "PO-2026-9118",
+      "customer_name": "Great Lakes Fabrication",
+      "erp_customer_id": "CUST-3115",
+      "ship_to": "1250 Steel Mill Ave, Gary, IN 46402",
+      "lines": [
+        {
+          "sku": "IND-GASKET-EPDM-2IN",
+          "qty": 20,
+          "uom": "PK10",
+          "unit_price": 16.56
+        },
+        {
+          "sku": "IND-PUMP-CENT-5HP",
+          "qty": 4,
+          "uom": "EA",
+          "unit_price": 1140.8
+        }
+      ],
+      "expected_routing": "AUTO_STAGE"
+    }
+  },
+  {
+    "doc_id": "PO-2026-9119",
+    "source_channel": "email_pdf",
+    "raw_text": "PURCHASE ORDER #PO-2026-9119\nCustomer: Unmapped Regional Contractors LLC\nShip To: 410 Industrial Pkwy, Columbus, OH 43228\nRequested Delivery: 2026-12-28\n\nLine 1: PMP-5HP-STD | Qty: 12 EA | Unit Price: $1140.80\nLine 2: 50ft High-Pressure Hyd Hose | Qty: 6 EA | Unit Price: $151.80\n\nNotes: Standard commercial dock delivery.",
+    "ground_truth": {
+      "po_number": "PO-2026-9119",
+      "customer_name": "Unmapped Regional Contractors LLC",
+      "erp_customer_id": null,
+      "ship_to": "410 Industrial Pkwy, Columbus, OH 43228",
+      "lines": [
+        {
+          "sku": "IND-PUMP-CENT-5HP",
+          "qty": 12,
+          "uom": "EA",
+          "unit_price": 1140.8
+        },
+        {
+          "sku": "IND-HOSE-HYD-50FT",
+          "qty": 6,
+          "uom": "EA",
+          "unit_price": 151.8
+        }
+      ],
+      "expected_routing": "HITL_REVIEW"
+    }
+  },
+  {
+    "doc_id": "PO-2026-9120",
+    "source_channel": "email_pdf",
+    "raw_text": "PURCHASE ORDER #PO-2026-9120\nCustomer: Apex Industrial Maintenance\nShip To: 900 Harbor Rd, Milwaukee, WI 53204\nRequested Delivery: 2026-12-28\n\nLine 1: 50ft High-Pressure Hyd Hose | Qty: 10 EA | Unit Price: $151.80\nLine 2: 304SS 2in Ball Valve | Qty: 8 EA | Unit Price: $44.62\n\nNotes: Standard commercial dock delivery.",
+    "ground_truth": {
+      "po_number": "PO-2026-9120",
+      "customer_name": "Apex Industrial Maintenance",
+      "erp_customer_id": "CUST-2088",
+      "ship_to": "900 Harbor Rd, Milwaukee, WI 53204",
+      "lines": [
+        {
+          "sku": "IND-HOSE-HYD-50FT",
+          "qty": 10,
+          "uom": "EA",
+          "unit_price": 151.8
+        },
+        {
+          "sku": "IND-VALVE-304-2IN",
+          "qty": 8,
+          "uom": "EA",
+          "unit_price": 44.62
+        }
+      ],
+      "expected_routing": "AUTO_STAGE"
+    }
+  }
+]

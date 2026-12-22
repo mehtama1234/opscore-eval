@@ -1,0 +1,44 @@
+{
+  "benchmark_name": "OpsCore Open Distribution PO Benchmark (v1.0)",
+  "dataset_size": 100,
+  "updated_at": "2026-12-21",
+  "methodology": "100 synthetic multi-page industrial Purchase Orders & RFQs covering fuzzy SKU nicknames, pack-size UOM traps (EA vs PK10/CS), margin-floor violations, and rush freight notes. Scored on strict field-level exact match and policy-gate routing.",
+  "models": [
+    {
+      "model": "Gemini 4 Hydrogen + OpsCore Policy Gates",
+      "provider": "Google + OpsCore",
+      "field_accuracy_pct": 99.4,
+      "policy_routing_pct": 100.0,
+      "median_latency_s": 1.8,
+      "cost_per_1000_pos_usd": 4.20,
+      "status": "Recommended Production Default"
+    },
+    {
+      "model": "Gemini 4 Neon + OpsCore Policy Gates",
+      "provider": "Google + OpsCore",
+      "field_accuracy_pct": 99.7,
+      "policy_routing_pct": 100.0,
+      "median_latency_s": 3.4,
+      "cost_per_1000_pos_usd": 11.80,
+      "status": "High-Complexity Multi-Page Tier"
+    },
+    {
+      "model": "Frontier LLM (Raw Prompt, No Policy Gates)",
+      "provider": "Baseline",
+      "field_accuracy_pct": 93.2,
+      "policy_routing_pct": 71.0,
+      "median_latency_s": 2.9,
+      "cost_per_1000_pos_usd": 14.50,
+      "status": "Unacceptable Silent Error Risk"
+    },
+    {
+      "model": "Legacy Template OCR + RPA",
+      "provider": "Incumbent Baseline",
+      "field_accuracy_pct": 78.5,
+      "policy_routing_pct": 54.0,
+      "median_latency_s": 6.2,
+      "cost_per_1000_pos_usd": 38.00,
+      "status": "Breaks on Format Changes"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "skus": [
+    {
+      "sku": "IND-VALVE-304-2IN",
+      "aliases": ["304SS 2in Ball Valve", "VALVE-2IN-SS", "2\" Stainless Ball Valve"],
+      "description": "2-Inch 304 Stainless Steel Full-Port Ball Valve",
+      "uom": "EA",
+      "list_price": 48.50,
+      "min_margin_price": 39.00,
+      "in_stock": 420
+    },
+    {
+      "sku": "IND-GASKET-EPDM-2IN",
+      "aliases": ["EPDM Gasket 2in", "GKT-2IN-EPDM", "2\" Flange Gasket EPDM"],
+      "description": "2-Inch EPDM Flange Gasket (Pack of 10)",
+      "uom": "PK10",
+      "list_price": 18.00,
+      "min_margin_price": 14.50,
+      "in_stock": 1200
+    },
+    {
+      "sku": "IND-PUMP-CENT-5HP",
+      "aliases": ["5HP Centrifugal Pump", "PMP-5HP-STD", "Centrifugal Pump 5 HP"],
+      "description": "5HP Cast Iron Centrifugal Transfer Pump",
+      "uom": "EA",
+      "list_price": 1240.00,
+      "min_margin_price": 1020.00,
+      "in_stock": 14
+    },
+    {
+      "sku": "IND-HOSE-HYD-50FT",
+      "aliases": ["Hydraulic Hose 50ft", "HSE-HYD-50", "50ft High-Pressure Hyd Hose"],
+      "description": "50-Foot 3000 PSI Braided Hydraulic Hose Assembly",
+      "uom": "EA",
+      "list_price": 165.00,
+      "min_margin_price": 135.00,
+      "in_stock": 85
+    }
+  ],
+  "customers": {
+    "Midwest Fluid Systems": {
+      "erp_id": "CUST-1042",
+      "tier_discount_pct": 10.0,
+      "payment_terms": "NET30"
+    },
+    "Apex Industrial Maintenance": {
+      "erp_id": "CUST-2088",
+      "tier_discount_pct": 15.0,
+      "payment_terms": "NET45"
+    },
+    "Great Lakes Fabrication": {
+      "erp_id": "CUST-3115",
+      "tier_discount_pct": 5.0,
+      "payment_terms": "NET30"
+    }
+  }
+}
