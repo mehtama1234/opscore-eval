@@ -30,4 +30,14 @@ python benchmark.py
 Open a PR adding a new industry dataset under `datasets/` (Healthcare Prior Auth, Commercial Insurance Claims, Legal Contracts, Grid/Field Telemetry, or Support/RevOps) with at least 20 synthetic edge-case documents and deterministic policy rules. CI runs `python benchmark.py` automatically on every PR.
 
 ---
-*Maintained by **OpsCore Deployment Partners**. For hosted HITL review desks, signed NetSuite/Epicor connectors, RBAC, and 6-week Forward-Deployed Engineering sprints, reach out at `founders@opscore.ai`.*
+
+## For Mid-Market Distributors & ERP VAR Partners (Epicor P21 · Eclipse · Infor CSD · NetSuite)
+
+Don't take a slide deck's word for it — test our deterministic policy gates on **your own messiest customer POs or vendor AP invoices**:
+
+- **Step 0 — Free 48-Hour 20-PO (or 20-Invoice) Shadow Eval (`external_writes=0`):** Send 20 redacted historical PDFs + a sample SKU CSV (zero ERP credentials, zero live DB access, zero AI training / `store=False`). Receive a field-by-field accuracy & margin-leakage scorecard in 48 hours.
+- **Playbook #1 (Quote-to-Order):** Catches `EA` vs `PK10` pack-size traps, below-floor margins, fuzzy customer part nicknames, and stockouts before draft-only ERP staging (`ExternalPOHash` / NetSuite `externalId` duplicate protection).
+- **Playbook #2 (AP 3-Way Invoice Match):** Reconciles PO ↔ Warehouse Receipt ↔ Vendor Invoice automatically, flagging unit-price and short-ship variances (`$505.50` caught on our sample discrepancy benchmark) before AP cuts the check.
+- **Commercial Path:** Fixed-fee **$20,000 6-Week Design Partner Sprint** (50% kickoff / 50% Week 5 cutover conditioned on ≥98.5% accuracy) + $4,000/mo Managed Eval Retainer. **ERP VARs earn a 15% recurring co-sell/referral fee** with zero delivery drag.
+
+*Maintained by **OpsCore Systems**. To request a 48-Hour Shadow Eval, Mutual Zero-Retention NDA, or ERP VAR co-sell intro, reach out at `founders@opscore.ai`.*
